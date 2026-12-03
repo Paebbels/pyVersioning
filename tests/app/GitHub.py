@@ -29,10 +29,11 @@
 # ==================================================================================================================== #
 #
 """Unit tests for GitLab CI."""
-from subprocess import run as subprocess_run, PIPE as subprocess_PIPE, STDOUT as subprocess_STDOUT, CalledProcessError
-from typing     import Any, Optional as Nullable
+from subprocess        import run as subprocess_run, PIPE as subprocess_PIPE, STDOUT as subprocess_STDOUT, \
+                              CalledProcessError
+from typing            import Any, Optional as Nullable
 
-from unittest   import TestCase
+from pyTooling.Testing import Testcase
 
 
 if __name__ == "__main__":
@@ -41,12 +42,13 @@ if __name__ == "__main__":
 	exit(1)
 
 
-class GitHubEnvironment(TestCase):
+class GitHubEnvironment(Testcase):
 	@classmethod
 	def _run(cls, command: Nullable[str] = None, *args: Any) -> tuple[str, str]:
 		callArgs = ["pyVersioning"]
 		if command is not None:
 			callArgs.append(command)
+
 		if len(args) > 0:
 			callArgs.extend(args)
 
@@ -64,6 +66,7 @@ class GitHubEnvironment(TestCase):
 			print("-- STDOUT")
 			for line in ex.stdout.split("\n"):
 				print(f"  {line}")
+
 			if ex.stderr is not None:
 				print("-- STDERR")
 				for line in ex.stderr.split("\n"):
@@ -81,6 +84,7 @@ class GitHubEnvironment(TestCase):
 		print("-- STDOUT " + "-" * 70)
 		for line in stdout.split("\n"):
 			print(line)
+
 		if stderr is not None:
 			print("-- STDERR " + "-" * 70)
 			for line in stderr.split("\n"):

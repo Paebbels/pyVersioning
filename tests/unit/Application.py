@@ -29,15 +29,16 @@
 # ==================================================================================================================== #
 #
 """Unit tests for pyVersioning application using mocking."""
-from io               import StringIO
-from json             import loads as json_loads
-from re               import compile as re_compile
-from unittest         import TestCase
-from unittest.mock    import patch
+from io                import StringIO
+from json              import loads as json_loads
+from re                import compile as re_compile
+from unittest.mock     import patch
 
-from ruamel.yaml      import YAML
+from ruamel.yaml       import YAML
 
-from pyVersioning.CLI import Application as pyV_Application
+from pyTooling.Testing import Testcase
+
+from pyVersioning.CLI  import Application as pyV_Application
 
 
 if __name__ == "__main__":
@@ -46,7 +47,7 @@ if __name__ == "__main__":
 	exit(1)
 
 
-class Application(TestCase):
+class Application(Testcase):
 	@staticmethod
 	def _PrintToStdOutAndStdErr(out: StringIO, err: StringIO, stdoutEnd: str = "") -> tuple[str, str]:
 		out.seek(0)

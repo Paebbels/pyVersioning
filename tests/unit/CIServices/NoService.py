@@ -40,7 +40,7 @@ from pytest             import mark
 from ruamel.yaml        import YAML
 from ruamel.yaml.reader import ReaderError
 
-from .                  import TestCase
+from .                  import CIServiceTestcase
 
 
 if __name__ == "__main__":
@@ -49,10 +49,10 @@ if __name__ == "__main__":
 	exit(1)
 
 
-class LocalEnvironment(TestCase):
+class LocalEnvironment(CIServiceTestcase):
 	@classmethod
 	def _getServiceEnvironment(cls, **kwargs: Any) -> dict[str, str]:
-		env: dict[str, str] = {k: v for k, v in os_environ.items()}
+		env: dict[str, str] = dict(os_environ)
 
 		# Remove GitHub variables
 		if "GITHUB_ACTIONS" in env:

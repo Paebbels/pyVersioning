@@ -29,11 +29,12 @@
 # ==================================================================================================================== #
 #
 """Unit tests for GitLab CI."""
-from subprocess         import run as subprocess_run, PIPE as subprocess_PIPE, STDOUT as subprocess_STDOUT, CalledProcessError
+from subprocess         import run as subprocess_run, PIPE as subprocess_PIPE, STDOUT as subprocess_STDOUT, \
+                               CalledProcessError
 from typing             import Any, Optional as Nullable
-from unittest           import TestCase as ut_TestCase
 
 from pyTooling.Platform import CurrentPlatform
+from pyTooling.Testing  import Testcase
 
 
 if __name__ == "__main__":
@@ -42,7 +43,7 @@ if __name__ == "__main__":
 	exit(1)
 
 
-class TestCase(ut_TestCase):
+class CIServiceTestcase(Testcase):
 	@classmethod
 	def _getServiceEnvironment(cls, **kwargs: Any) -> dict[str, str]:
 		raise NotImplementedError()
@@ -81,6 +82,7 @@ class TestCase(ut_TestCase):
 			print("-- STDOUT")
 			for line in ex.stdout.split("\n"):
 				print(f"  {line}")
+
 			if ex.stderr is not None:
 				print("-- STDERR")
 				for line in ex.stderr.split("\n"):
@@ -98,6 +100,7 @@ class TestCase(ut_TestCase):
 		print("-- STDOUT " + "-" * 70)
 		for line in stdout.split("\n"):
 			print(line)
+
 		if stderr is not None:
 			print("-- STDERR " + "-" * 70)
 			for line in stderr.split("\n"):

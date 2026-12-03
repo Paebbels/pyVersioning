@@ -38,8 +38,8 @@ from typing                                   import ClassVar, NoReturn, Optiona
 
 from pyTooling.Attributes                     import Entity
 from pyTooling.Decorators                     import export
-from pyTooling.Attributes.ArgParse            import ArgParseHelperMixin, CommandGroupAttribute
-from pyTooling.Attributes.ArgParse            import DefaultHandler, CommandHandler
+from pyTooling.Attributes.ArgParse            import ArgParseHelperMixin, CommandGroupAttribute, DefaultHandler, \
+                                                     CommandHandler
 from pyTooling.Attributes.ArgParse.Argument   import StringArgument, PathArgument
 from pyTooling.Attributes.ArgParse.Flag       import FlagArgument
 from pyTooling.Attributes.ArgParse.ValuedFlag import LongValuedFlag
@@ -408,10 +408,13 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	def UpdateCompiler(self, args: Namespace) -> None:
 		if args.CompilerName is not None:
 			self._versioning.Variables["build"]._compiler._name = args.CompilerName
+
 		if args.CompilerVersion is not None:
 			self._versioning.Variables["build"]._compiler._version = args.CompilerVersion
+
 		if args.CompilerConfig is not None:
 			self._versioning.Variables["build"]._compiler._configuration = args.CompilerConfig
+
 		if args.CompilerOptions is not None:
 			self._versioning.Variables["build"]._compiler._options = args.CompilerOptions
 

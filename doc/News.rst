@@ -19,12 +19,12 @@ Version 0.19.0 (2026)
 
    .. rubric:: Changes
 
-   * pyTooling 10.1 is required; Python 3.11 to 3.15 are supported.
+   * pyTooling 10.3 is required (``>= 10.3.0, < 11.0``); Python 3.11 to 3.15 are supported.
 
    .. rubric:: Documentation
 
-   * The documentation is built with pyTooling.Sphinx instead of sphinx-reports: dependency tables, badges, and report
-     pages per testsuite, source file and module.
+   * The documentation is built with pyTooling.Sphinx 1.1 instead of sphinx-reports: dependency tables, badges, and
+     report pages per testsuite, source file and module. The prolog defines nothing the extension provides.
 
    .. rubric:: CI Pipeline
 

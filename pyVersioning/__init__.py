@@ -98,7 +98,7 @@ class ToolError(VersioningException):
 @export
 class SelfDescriptive(metaclass=ExtendedType, slots=True, mixin=True):
 	# TODO: could this be filled with a decorator?
-	_PUBLIC: ClassVar[tuple[str, ...]]
+	_PUBLIC: ClassVar[tuple[str, ...]]  #: Names of the public properties, listed by :meth:`Keys`.
 
 	def Keys(self) -> Generator[str, None, None]:
 		for element in self._PUBLIC:
@@ -117,7 +117,7 @@ class Tool(SelfDescriptive):
 	_name:    str              #: Name of pyVersioning
 	_version: SemanticVersion  #: Version of the pyVersioning
 
-	_PUBLIC:  ClassVar[tuple[str, ...]] = ("name", "version")
+	_PUBLIC:  ClassVar[tuple[str, ...]] = ("name", "version")  #: Names of the public properties.
 
 	def __init__(self, name: str, version: SemanticVersion) -> None:
 		"""
@@ -162,7 +162,7 @@ class Date(date, SelfDescriptive):
 	This data structure class describes a date (dd.mm.yyyy).
 	"""
 
-	_PUBLIC: ClassVar[tuple[str, ...]] = ("day", "month", "year")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("day", "month", "year")  #: Names of the public properties.
 
 
 @export
@@ -171,7 +171,7 @@ class Time(time, SelfDescriptive):
 	This data structure class describes a time (hh:mm:ss).
 	"""
 
-	_PUBLIC: ClassVar[tuple[str, ...]] = ("hour", "minute", "second")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("hour", "minute", "second")  #: Names of the public properties.
 
 
 @export
@@ -185,7 +185,7 @@ class Person(SelfDescriptive):
 	_name:  str    #: Name of the person.
 	_email: str    #: Email address of the person.
 
-	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "email")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "email")  #: Names of the public properties.
 
 	def __init__(self, name: str, email: str) -> None:
 		"""
@@ -231,15 +231,15 @@ class Commit(SelfDescriptive):
 	description.
 	"""
 
-	_hash:      str
-	_date:      date
-	_time:      time
-	_author:    Person
-	_committer: Person
-	_comment:   str
-	_oneline:   Union[str,  bool] = False
+	_hash:      str                        #: Hash of the commit.
+	_date:      date                       #: Date of the commit.
+	_time:      time                       #: Time of the commit.
+	_author:    Person                     #: Author of the commit.
+	_committer: Person                     #: Committer of the commit.
+	_comment:   str                        #: Commit message.
+	_oneline:   Union[str,  bool] = False  #: First line of the commit message.
 
-	_PUBLIC: ClassVar[tuple[str, ...]] = ("hash", "date", "time", "author", "committer", "comment", "oneline")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("hash", "date", "time", "author", "committer", "comment", "oneline")  #: Names of the public properties.
 
 	def __init__(self, hash: str, date: date, time: time, author: Person, committer: Person, comment: str) -> None:
 		"""
@@ -345,7 +345,7 @@ class Git(SelfDescriptive):
 	_branch:     str     #: Git branch
 	_repository: str     #: Git repository URL
 
-	_PUBLIC: ClassVar[tuple[str, ...]] = ("commit", "reference", "tag", "branch", "repository")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("commit", "reference", "tag", "branch", "repository")  #: Names of the public properties.
 
 	def __init__(self, commit: Commit, repository: str, tag: str = "", branch: str = "") -> None:
 		self._commit = commit
@@ -424,7 +424,7 @@ class Project(SelfDescriptive):
 	_variant:  str                #: Variant of the project.
 	_version:  SemanticVersion    #: Version of the project.
 
-	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "variant", "version")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "variant", "version")  #: Names of the public properties.
 
 	def __init__(
 		self,
@@ -495,7 +495,7 @@ class Compiler(SelfDescriptive):
 	_configuration: str              #: Compiler configuration.
 	_options:       str              #: Compiler options (compiler flags).
 
-	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "version", "configuration", "options")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "version", "configuration", "options")  #: Names of the public properties.
 
 	def __init__(
 		self,
@@ -577,7 +577,7 @@ class Build(SelfDescriptive):
 	_time:     time      #: Build time.
 	_compiler: Compiler  #: Use compiler (and options) for the build.
 
-	_PUBLIC: ClassVar[tuple[str, ...]] = ("date", "time", "compiler")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("date", "time", "compiler")  #: Names of the public properties.
 
 	def __init__(self, date: date, time: time, compiler: Compiler) -> None:
 		self._date = date
@@ -626,8 +626,8 @@ class Platforms(Enum):
 class Platform(SelfDescriptive):
 	""".. todo:: Platform needs documentation"""
 
-	_ciService: str
-	_PUBLIC:  ClassVar[tuple[str, ...]] = ('ci_service', )
+	_ciService: str                                         #: Name of the CI service.
+	_PUBLIC:  ClassVar[tuple[str, ...]] = ('ci_service', )  #: Names of the public properties.
 
 	def __init__(self, ciService: str) -> None:
 		self._ciService = ciService
@@ -701,9 +701,9 @@ class GitHelperMixin(metaclass=ExtendedType, mixin=True):
 
 @export
 class Versioning(ILineTerminal, GitHelperMixin):
-	_variables: dict[str, Any]
-	_platform:  Platforms = Platforms.Workstation
-	_service:   BaseService
+	_variables: dict[str, Any]                     #: Collected variables by name.
+	_platform:  Platforms = Platforms.Workstation  #: Detected platform.
+	_service:   BaseService                        #: CI service or local workstation, the information is collected from.
 
 	def __init__(self, terminal: ILineTerminal) -> None:
 		super().__init__(terminal)

@@ -50,10 +50,10 @@ class ServiceError(VersioningException):
 class CIService(BaseService, GitHelperMixin):
 	"""Base-class to collect Git and other platform and environment information from CI service environment variables."""
 
-	ENV_INCLUDE_FILTER: tuple[str, ...] = ()
-	ENV_EXCLUDE_FILTER: tuple[str, ...] = ()
-	ENV_INCLUDES: tuple[str, ...] =       ()
-	ENV_EXCLUDES: tuple[str, ...] =       ()
+	ENV_INCLUDE_FILTER: tuple[str, ...] = ()  #: Prefixes of environment variable names collected by :meth:`GetEnvironment`.
+	ENV_EXCLUDE_FILTER: tuple[str, ...] = ()  #: Suffixes of environment variable names skipped by :meth:`GetEnvironment`.
+	ENV_INCLUDES: tuple[str, ...] =       ()  #: Names of environment variables collected in addition.
+	ENV_EXCLUDES: tuple[str, ...] =       ()  #: Names of environment variables removed from the collection.
 
 	def GetEnvironment(self) -> dict[str, str]:
 		"""

@@ -107,9 +107,9 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	HEADLINE:      ClassVar[str]        = "Version file generator."  #: Headline of the application.
 	DUNDER_MODULE: ClassVar[ModuleType] = pyVersioning               #: Package with the dunder variables.
 
-	__configFile: Path
-	_config:      Nullable[Configuration]
-	_versioning:  Nullable[Versioning]
+	__configFile: Path                     #: Path to the configuration file.
+	_config:      Nullable[Configuration]  #: Configuration read from the configuration file.
+	_versioning:  Nullable[Versioning]     #: Collected versioning information.
 
 	def __init__(self) -> None:
 		super().__init__(Mode.TextToStdOut_ErrorsToStdErr)

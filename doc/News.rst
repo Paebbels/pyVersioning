@@ -25,6 +25,12 @@ Version 0.19.0 (2026)
 
    * The documentation is built with pyTooling.Sphinx 1.1 instead of sphinx-reports: dependency tables, badges, and
      report pages per testsuite, source file and module. The prolog defines nothing the extension provides.
+   * Doc-strings: ``:returns:`` fields, parameters of constructors and CLI handlers, read-only properties and class
+     fields documented; Sphinx 9.2 (the ``doc`` extra needs Python 3.13+).
+
+   .. rubric:: Unit Tests
+
+   * Tests derive from pyTooling's ``Testcase`` and run in parallel with pytest-xdist.
 
    .. rubric:: CI Pipeline
 

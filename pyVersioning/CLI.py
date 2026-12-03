@@ -38,8 +38,8 @@ from typing                                   import ClassVar, NoReturn, Optiona
 
 from pyTooling.Attributes                     import Entity
 from pyTooling.Decorators                     import export
-from pyTooling.Attributes.ArgParse            import ArgParseHelperMixin, CommandGroupAttribute
-from pyTooling.Attributes.ArgParse            import DefaultHandler, CommandHandler
+from pyTooling.Attributes.ArgParse            import ArgParseHelperMixin, CommandGroupAttribute, DefaultHandler, \
+                                                     CommandHandler
 from pyTooling.Attributes.ArgParse.Argument   import StringArgument, PathArgument
 from pyTooling.Attributes.ArgParse.Flag       import FlagArgument
 from pyTooling.Attributes.ArgParse.ValuedFlag import LongValuedFlag
@@ -107,9 +107,9 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	HEADLINE:      ClassVar[str]        = "Version file generator."  #: Headline of the application.
 	DUNDER_MODULE: ClassVar[ModuleType] = pyVersioning               #: Package with the dunder variables.
 
-	__configFile: Path
-	_config:      Nullable[Configuration]
-	_versioning:  Nullable[Versioning]
+	__configFile: Path                     #: Path to the configuration file.
+	_config:      Nullable[Configuration]  #: Configuration read from the configuration file.
+	_versioning:  Nullable[Versioning]     #: Collected versioning information.
 
 	def __init__(self) -> None:
 		super().__init__(Mode.TextToStdOut_ErrorsToStdErr)
@@ -168,7 +168,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@FlagArgument(short="-d", long="--debug", dest="Debug", help="Print debug messages.")
 	@LongValuedFlag("--config-file", dest="ConfigFile", metaName="<pyVersioning.yaml>", optional=True, help="Path to pyVersioning.yaml .")
 	def HandleDefault(self, args: Namespace) -> None:
-		"""Handle program calls for no given command."""
+		"""
+		Handle program calls for no given command.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)
 		self._PrintHeadline()
 		self._PrintVersion()
@@ -178,7 +182,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@CommandHandler("help", help="Display help page(s) for the given command name.")
 	@StringArgument(dest="Command", metaName="Command", optional=True, help="Print help page(s) for a command.")
 	def HandleHelp(self, args: Namespace) -> None:
-		"""Handle program calls for command ``help``."""
+		"""
+		Handle program calls for command ``help``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)
 		self._PrintHeadline()
 		self._PrintVersion()
@@ -196,7 +204,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 
 	@CommandHandler("version", help="Display version information.", description="Display version information.")
 	def HandleVersion(self, args: Namespace) -> None:
-		"""Handle program calls for command ``version``."""
+		"""
+		Handle program calls for command ``version``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)
 		self._PrintHeadline()
 		self._PrintVersion("pyVersioning")
@@ -205,7 +217,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@ProjectAttributeGroup("dummy")
 	@CompilerAttributeGroup("flummy")
 	def HandleVariables(self, args: Namespace) -> None:
-		"""Handle program calls for command ``variables``."""
+		"""
+		Handle program calls for command ``variables``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug, quiet=True)
 		self._PrintHeadline()
 		self.Initialize(Path(args.ConfigFile) if args.ConfigFile is not None else None)
@@ -229,7 +245,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@StringArgument(dest="Field", metaName="<Field name>", help="Field to return.")
 	@PathArgument(dest="Filename", metaName="<Output file>", optional=True, help="Output filename.")
 	def HandleField(self, args: Namespace) -> None:
-		"""Handle program calls for command ``field``."""
+		"""
+		Handle program calls for command ``field``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)  #, quiet=args.Filename is None)
 		self._PrintHeadline()
 		self.Initialize(None if args.ConfigFile is None else Path(args.ConfigFile))
@@ -249,7 +269,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@PathArgument(dest="Template", metaName="<Template file>", help="Template input filename.")
 	@PathArgument(dest="Filename", metaName="<Output file>",   optional=True, help="Output filename.")
 	def HandleFillOut(self, args: Namespace) -> None:
-		"""Handle program calls for command ``fillout``."""
+		"""
+		Handle program calls for command ``fillout``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug, quiet=args.Filename is None)
 		self._PrintHeadline()
 		self.Initialize(None if args.ConfigFile is None else Path(args.ConfigFile))
@@ -275,7 +299,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@CompilerAttributeGroup("flummy")
 	@PathArgument(dest="Filename", metaName="<Output file>", optional=True, help="Output filename.")
 	def HandleJSON(self, args: Namespace) -> None:
-		"""Handle program calls for command ``json``."""
+		"""
+		Handle program calls for command ``json``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug, quiet=args.Filename is None)
 		self.Initialize(Path(args.ConfigFile) if args.ConfigFile is not None else None)
 
@@ -307,7 +335,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@CompilerAttributeGroup("flummy")
 	@PathArgument(dest="Filename", metaName="<Output file>", optional=True, help="Output filename.")
 	def HandleYAML(self, args: Namespace) -> None:
-		"""Handle program calls for command ``yaml``."""
+		"""
+		Handle program calls for command ``yaml``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug, quiet=args.Filename is None)
 		self.Initialize(Path(args.ConfigFile) if args.ConfigFile is not None else None)
 
@@ -408,10 +440,13 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	def UpdateCompiler(self, args: Namespace) -> None:
 		if args.CompilerName is not None:
 			self._versioning.Variables["build"]._compiler._name = args.CompilerName
+
 		if args.CompilerVersion is not None:
 			self._versioning.Variables["build"]._compiler._version = args.CompilerVersion
+
 		if args.CompilerConfig is not None:
 			self._versioning.Variables["build"]._compiler._configuration = args.CompilerConfig
+
 		if args.CompilerOptions is not None:
 			self._versioning.Variables["build"]._compiler._options = args.CompilerOptions
 

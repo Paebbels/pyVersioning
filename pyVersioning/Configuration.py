@@ -30,7 +30,7 @@
 #
 """pyVersioning configuration file in YAML format."""
 from pathlib               import Path
-from typing                import Dict, Optional as Nullable
+from typing                import Optional as Nullable
 
 from ruamel.yaml           import YAML
 from pyTooling.Decorators  import export
@@ -59,11 +59,11 @@ class Base(metaclass=ExtendedType):
 class Project(Base):
 	"""Configuration class describing a *project*."""
 
-	name:    str
-	variant: Nullable[str]
-	version: Nullable[SemanticVersion]
+	name:    str                        #: Name of the project.
+	variant: Nullable[str]              #: Variant of the project.
+	version: Nullable[SemanticVersion]  #: Version of the project.
 
-	def __init__(self, root: 'Base', parent: 'Base', settings: Dict) -> None:
+	def __init__(self, root: 'Base', parent: 'Base', settings: dict) -> None:
 		super().__init__(root, parent)
 
 		self.name =    settings["name"]
@@ -74,12 +74,12 @@ class Project(Base):
 class Compiler(Base):
 	"""Configuration class describing a *compiler*."""
 
-	name:          str
-	version:       str
-	configuration: str
-	options:       str
+	name:          str  #: Name of the compiler.
+	version:       str  #: Version of the compiler.
+	configuration: str  #: Compiler configuration.
+	options:       str  #: Compiler options (compiler flags).
 
-	def __init__(self, root: 'Base', parent: 'Base', settings: Dict) -> None:
+	def __init__(self, root: 'Base', parent: 'Base', settings: dict) -> None:
 		super().__init__(root, parent)
 
 		self.name =          settings["name"]
@@ -91,9 +91,9 @@ class Compiler(Base):
 class Build(Base):
 	"""Configuration class describing a *build*."""
 
-	compiler: Nullable[Compiler]
+	compiler: Nullable[Compiler]  #: Compiler used for the build.
 
-	def __init__(self, root: 'Base', parent: 'Base', settings: Dict) -> None:
+	def __init__(self, root: 'Base', parent: 'Base', settings: dict) -> None:
 		super().__init__(root, parent)
 
 		self.compiler = Compiler(root, self, settings["compiler"]) if "compiler" in settings else None
@@ -103,9 +103,9 @@ class Build(Base):
 class Configuration(Base):
 	"""Configuration root node (document node)."""
 
-	version: int
-	project: Nullable[Project]
-	build:   Nullable[Build]
+	version: int                #: Version of the configuration file format.
+	project: Nullable[Project]  #: Project settings.
+	build:   Nullable[Build]    #: Build settings.
 
 	def __init__(self, configFile: Nullable[Path] = None) -> None:
 		super().__init__(self, None)

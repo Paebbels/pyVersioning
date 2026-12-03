@@ -56,7 +56,7 @@ class GitLab(CIService):
 		"""
 		Returns the Git hash (SHA1 - 160-bit) as a string.
 
-		:return:              Git hash as a hex formated string (40 characters).
+		:returns:             Git hash as a hex formated string (40 characters).
 		:raises ServiceError: If environment variable ``CI_COMMIT_SHA`` was not found.
 		"""
 		try:
@@ -68,7 +68,7 @@ class GitLab(CIService):
 		"""
 		Returns the commit date as a :class:`~datetime.datetime`.
 
-		:return:              Git commit date as :class:`~datetime.datetime`.
+		:returns:             Git commit date as :class:`~datetime.datetime`.
 		:raises ServiceError: If environment variable ``CI_COMMIT_TIMESTAMP`` was not found.
 		"""
 		try:
@@ -79,10 +79,9 @@ class GitLab(CIService):
 
 	def GetGitBranch(self) -> Nullable[str]:
 		"""
-		Returns Git branch name or ``None`` is not checked out on a branch.
+		Returns Git branch name or ``None``, if not checked out on a branch.
 
-		:return:              Git branch name or ``None``.
-		:raises ServiceError: If environment variable ``CI_COMMIT_BRANCH`` was not found.
+		:returns: Git branch name or ``None``.
 		"""
 		try:
 			return environ["CI_COMMIT_BRANCH"]
@@ -93,8 +92,7 @@ class GitLab(CIService):
 		"""
 		Returns Git tag name or ``None`` is not checked out on a tag.
 
-		:return:              Git tag name or ``None``.
-		:raises ServiceError: If environment variable ``CI_COMMIT_TAG`` was not found.
+		:returns: Git tag name or ``None``.
 		"""
 		try:
 			return environ["CI_COMMIT_TAG"]
@@ -105,7 +103,7 @@ class GitLab(CIService):
 		"""
 		Returns the Git repository URL.
 
-		:return:              Git repository URL.
+		:returns:             Git repository URL.
 		:raises ServiceError: If environment variable ``CI_REPOSITORY_URL`` was not found.
 		:raises ServiceError: If repository URL from ``CI_REPOSITORY_URL`` couldn't be parsed.
 		"""

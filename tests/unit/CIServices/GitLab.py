@@ -31,9 +31,9 @@
 """Unit tests for GitLab CI."""
 from datetime import datetime
 from os       import environ as os_environ
-from typing   import Any, Dict
+from typing   import Any
 
-from .        import TestCase
+from .        import CIServiceTestcase
 
 
 if __name__ == "__main__":
@@ -42,10 +42,10 @@ if __name__ == "__main__":
 	exit(1)
 
 
-class GitLabEnvironment(TestCase):
+class GitLabEnvironment(CIServiceTestcase):
 	@classmethod
-	def _getServiceEnvironment(cls, **kwargs: Any) -> Dict[str, str]:
-		env: Dict[str, str] = {k: v for k, v in os_environ.items()}
+	def _getServiceEnvironment(cls, **kwargs: Any) -> dict[str, str]:
+		env: dict[str, str] = dict(os_environ)
 
 		if len(kwargs) == 0:
 			env["GITLAB_CI"] =          "YES"

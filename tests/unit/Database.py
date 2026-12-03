@@ -29,9 +29,8 @@
 # ==================================================================================================================== #
 #
 """Unit tests for project information."""
-from unittest             import TestCase
-
 from pyTooling.Versioning import SemanticVersion
+from pyTooling.Testing    import Testcase
 
 from pyVersioning         import Project as pyV_Project
 
@@ -42,7 +41,7 @@ if __name__ == "__main__":
 	exit(1)
 
 
-class Project(TestCase):
+class Project(Testcase):
 	def test_ProjectName(self) -> None:
 		name = "Project 1"
 		variant = ""

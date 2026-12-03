@@ -54,7 +54,7 @@ class AppVeyor(CIService):
 		"""
 		Returns the Git hash (SHA1 - 160-bit) as a string.
 
-		:return:              Git hash as a hex formated string (40 characters).
+		:returns:             Git hash as a hex formated string (40 characters).
 		:raises ServiceError: If environment variable ``APPVEYOR_REPO_COMMIT`` was not found.
 		"""
 		try:
@@ -64,10 +64,9 @@ class AppVeyor(CIService):
 
 	def GetGitBranch(self) -> Nullable[str]:
 		"""
-		Returns Git branch name or ``None`` is not checked out on a branch.
+		Returns Git branch name or ``None``, if not checked out on a branch.
 
-		:return:              Git branch name or ``None``.
-		:raises ServiceError: If environment variable ``APPVEYOR_REPO_BRANCH`` was not found.
+		:returns: Git branch name or ``None``.
 		"""
 		try:
 			return environ["APPVEYOR_REPO_BRANCH"]
@@ -76,10 +75,9 @@ class AppVeyor(CIService):
 
 	def GetGitTag(self) -> Nullable[str]:
 		"""
-		Returns Git tag name or ``None`` is not checked out on a branch.
+		Returns Git tag name or ``None``, if not checked out on a branch.
 
-		:return:              Git tag name or ``None``.
-		:raises ServiceError: If environment variable ``APPVEYOR_REPO_TAG_NAME`` was not found.
+		:returns: Git tag name or ``None``.
 		"""
 		try:
 			return environ["APPVEYOR_REPO_TAG_NAME"]
@@ -90,7 +88,7 @@ class AppVeyor(CIService):
 		"""
 		Returns the AppVeyor project's slug.
 
-		:return:              AppVeyor project's slug.
+		:returns:             AppVeyor project's slug.
 		:raises ServiceError: If environment variable ``APPVEYOR_PROJECT_SLUG`` was not found.
 		"""
 		try:

@@ -7,8 +7,6 @@ from pathlib import Path
 from json import loads
 from textwrap import dedent
 
-from typing import Dict
-
 from pyTooling.Packaging import extractVersionInformation
 
 ROOT = Path(__file__).resolve().parent
@@ -310,7 +308,7 @@ pyTooling_Dependency_PackageOverrides = "Dependency.PackageOverrides.yaml"
 # ==============================================================================
 # AutoAPI.Sphinx
 # ==============================================================================
-def recurse(directory: Path, moduleName: str, outputDirectory: Path, moduleDict: Dict):
+def recurse(directory: Path, moduleName: str, outputDirectory: Path, moduleDict: dict):
 	for d in directory.iterdir():
 		if d.is_dir() and d.name != "__pycache__":
 			# print(f"Adding package rule for '{moduleName}.{d.name}'")

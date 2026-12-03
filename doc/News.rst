@@ -21,6 +21,11 @@ Version 0.19.0 (2026)
 
    * pyTooling 10.3 is required (``>= 10.3.0, < 11.0``); Python 3.11 to 3.15 are supported.
 
+   .. rubric:: Bug Fixes
+
+   * :class:`~pyVersioning.Compiler` without a version raised ``ValueError``; the version defaults to ``v0.0.0`` now, as
+     for :class:`~pyVersioning.Project`.
+
    .. rubric:: Documentation
 
    * The documentation is built with pyTooling.Sphinx 1.1 instead of sphinx-reports: dependency tables, badges, and

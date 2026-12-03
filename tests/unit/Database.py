@@ -32,7 +32,7 @@
 from pyTooling.Versioning import SemanticVersion
 from pyTooling.Testing    import Testcase
 
-from pyVersioning         import Project as pyV_Project
+from pyVersioning         import Project as pyV_Project, Compiler as pyV_Compiler
 
 
 if __name__ == "__main__":
@@ -83,3 +83,33 @@ class Project(Testcase):
 		self.assertEqual(project.name, name)
 		self.assertEqual(project.variant, variant)
 		self.assertIs(project.version, version)
+
+
+class Compiler(Testcase):
+	def test_CompilerName(self) -> None:
+		name = "GCC"
+
+		compiler = pyV_Compiler(name)
+
+		self.assertEqual(compiler.name, name)
+		self.assertEqual(compiler.version, SemanticVersion.Parse("0.0.0"))
+		self.assertEqual(compiler.configuration, "")
+		self.assertEqual(compiler.options, "")
+
+	def test_CompilerName_VersionAsString(self) -> None:
+		name = "GCC"
+		version = "14.2.0"
+
+		compiler = pyV_Compiler(name, version)
+
+		self.assertEqual(compiler.name, name)
+		self.assertEqual(compiler.version, SemanticVersion.Parse(version))
+
+	def test_CompilerName_VersionAsVersion(self) -> None:
+		name = "GCC"
+		version = SemanticVersion.Parse("14.2.0")
+
+		compiler = pyV_Compiler(name, version)
+
+		self.assertEqual(compiler.name, name)
+		self.assertIs(compiler.version, version)

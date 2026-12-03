@@ -70,7 +70,7 @@ class VersioningException(Exception):
 	@readonly
 	def Notes(self) -> tuple[str, ...]:
 		"""
-		Read-only property to access warning's attached notes.
+		Read-only property to return the warning's attached notes.
 
 		:returns: Attached notes.
 		"""
@@ -132,18 +132,18 @@ class Tool(SelfDescriptive):
 	@readonly
 	def name(self) -> str:
 		"""
-		Read-only property to return the name of the tool.
+		Read-only property to access the name of the tool (:attr:`_name`).
 
-		:return: Name of the tool.
+		:returns: Name of the tool.
 		"""
 		return self._name
 
 	@readonly
 	def version(self) -> SemanticVersion:
 		"""
-		Read-only property to return the version of the tool.
+		Read-only property to access the version of the tool (:attr:`_version`).
 
-		:return: Version of the tool as :class:`SemanticVersion`.
+		:returns: Version of the tool as :class:`SemanticVersion`.
 		"""
 		return self._version
 
@@ -200,18 +200,18 @@ class Person(SelfDescriptive):
 	@readonly
 	def name(self) -> str:
 		"""
-		Read-only property to return the name of the person.
+		Read-only property to access the name of the person (:attr:`_name`).
 
-		:return: Name of the person.
+		:returns: Name of the person.
 		"""
 		return self._name
 
 	@readonly
 	def email(self) -> str:
 		"""
-		Read-only property to return the email address of the person.
+		Read-only property to access the email address of the person (:attr:`_email`).
 
-		:return: Email address of the person.
+		:returns: Email address of the person.
 		"""
 		return self._email
 
@@ -265,59 +265,64 @@ class Commit(SelfDescriptive):
 	@readonly
 	def hash(self) -> str:
 		"""
-		Read-only property to return the hash of the commit.
+		Read-only property to access the hash of the commit (:attr:`_hash`).
 
-		:return: Hash of the commit as string.
+		:returns: Hash of the commit as string.
 		"""
 		return self._hash
 
 	@readonly
 	def date(self) -> date:
 		"""
-		Read-only property to return the date of the commit.
+		Read-only property to access the date of the commit (:attr:`_date`).
 
-		:return: Date of the commit as :class:`date`.
+		:returns: Date of the commit as :class:`date`.
 		"""
 		return self._date
 
 	@readonly
 	def time(self) -> time:
 		"""
-		Read-only property to return the time of the commit.
+		Read-only property to access the time of the commit (:attr:`_time`).
 
-		:return: Time of the commit as :class:`time`.
+		:returns: Time of the commit as :class:`time`.
 		"""
 		return self._time
 
 	@readonly
 	def author(self) -> Person:
 		"""
-		Read-only property to return the author of the commit.
+		Read-only property to access the author of the commit (:attr:`_author`).
 
-		:return: Author of the commit as :class:`Person`.
+		:returns: Author of the commit as :class:`Person`.
 		"""
 		return self._author
 
 	@readonly
 	def committer(self) -> Person:
 		"""
-		Read-only property to return the committer of the commit.
+		Read-only property to access the committer of the commit (:attr:`_committer`).
 
-		:return: Committer of the commit as :class:`Person`.
+		:returns: Committer of the commit as :class:`Person`.
 		"""
 		return self._committer
 
 	@readonly
 	def comment(self) -> str:
 		"""
-		Read-only property to return the comment of the commit.
+		Read-only property to access the comment of the commit (:attr:`_comment`).
 
-		:return: Author of the comment as string.
+		:returns: Author of the comment as string.
 		"""
 		return self._comment
 
 	@readonly
 	def oneline(self) -> Union[str,  bool]:
+		"""
+		Read-only property to access the one-line description of the commit (:attr:`_oneline`).
+
+		:returns: First line of the commit message.
+		"""
 		return self._oneline
 
 	def __str__(self) -> str:
@@ -358,47 +363,47 @@ class Git(SelfDescriptive):
 	@readonly
 	def commit(self) -> Commit:
 		"""
-		Read-only property to return the Git commit.
+		Read-only property to access the Git commit (:attr:`_commit`).
 
-		:return: The commit information as :class:`Commit`.
+		:returns: The commit information as :class:`Commit`.
 		"""
 		return self._commit
 
 	@readonly
 	def reference(self) -> str:
 		"""
-		Read-only property to return the Git reference.
+		Read-only property to access the Git reference (:attr:`_reference`).
 
 		A reference is either a branch or tag.
 
-		:return: The current Git reference as string.
+		:returns: The current Git reference as string.
 		"""
 		return self._reference
 
 	@readonly
 	def tag(self) -> str:
 		"""
-		Read-only property to return the Git tag.
+		Read-only property to access the Git tag (:attr:`_tag`).
 
-		:return: The current Git tag name as string.
+		:returns: The current Git tag name as string.
 		"""
 		return self._tag
 
 	@readonly
 	def branch(self) -> str:
 		"""
-		Read-only property to return the Git branch.
+		Read-only property to access the Git branch (:attr:`_branch`).
 
-		:return: The current Git branch name as string.
+		:returns: The current Git branch name as string.
 		"""
 		return self._branch
 
 	@readonly
 	def repository(self) -> str:
 		"""
-		Read-only property to return the Git repository URL.
+		Read-only property to access the Git repository URL (:attr:`_repository`).
 
-		:return: The current Git repository URL as string.
+		:returns: The current Git repository URL as string.
 		"""
 		return self._repository
 
@@ -427,7 +432,15 @@ class Project(SelfDescriptive):
 		version: Union[str, SemanticVersion, None] = None,
 		variant: Nullable[str] = None
 	) -> None:
-		"""Assign fields and convert version string to a `Version` object."""
+		"""
+		Initializes a project information.
+
+		The version string is converted to a :class:`~pyTooling.Versioning.SemanticVersion`.
+
+		:param name:    Name of the project.
+		:param version: Optional, version of the project. Default: ``v0.0.0``.
+		:param variant: Optional, variant of the project. Default: empty string.
+		"""
 
 		self._name    = name    if name    is not None else ""
 		self._variant = variant if variant is not None else ""
@@ -442,27 +455,27 @@ class Project(SelfDescriptive):
 	@readonly
 	def name(self) -> str:
 		"""
-		Read-only property to return the name of the project.
+		Read-only property to access the name of the project (:attr:`_name`).
 
-		:return: The project's name as string.
+		:returns: The project's name as string.
 		"""
 		return self._name
 
 	@readonly
 	def variant(self) -> str:
 		"""
-		Read-only property to return the variant name of the project.
+		Read-only property to access the variant name of the project (:attr:`_variant`).
 
-		:return: The project's variant as string.
+		:returns: The project's variant as string.
 		"""
 		return self._variant
 
 	@readonly
 	def version(self) -> SemanticVersion:
 		"""
-		Read-only property to return the version of the project.
+		Read-only property to access the version of the project (:attr:`_version`).
 
-		:return: The project's version.
+		:returns: The project's version.
 		"""
 		return self._version
 
@@ -491,7 +504,16 @@ class Compiler(SelfDescriptive):
 		configuration: str = "",
 		options: str = ""
 	) -> None:
-		"""Assign fields and convert version string to a `Version` object."""
+		"""
+		Initializes a compiler information.
+
+		The version string is converted to a :class:`~pyTooling.Versioning.SemanticVersion`.
+
+		:param name:          Name of the compiler.
+		:param version:       Optional, version of the compiler. Default: empty string.
+		:param configuration: Optional, compiler configuration. Default: empty string.
+		:param options:       Optional, compiler options (compiler flags). Default: empty string.
+		"""
 
 		self._name          = name          if name          is not None else ""
 		self._configuration = configuration if configuration is not None else ""
@@ -507,36 +529,36 @@ class Compiler(SelfDescriptive):
 	@readonly
 	def name(self) -> str:
 		"""
-		Read-only property to return the name of the compiler.
+		Read-only property to access the name of the compiler (:attr:`_name`).
 
-		:return: The compiler's name as string.
+		:returns: The compiler's name as string.
 		"""
 		return self._name
 
 	@readonly
 	def version(self) -> SemanticVersion:
 		"""
-		Read-only property to return the version of the compiler.
+		Read-only property to access the version of the compiler (:attr:`_version`).
 
-		:return: The compiler's version.
+		:returns: The compiler's version.
 		"""
 		return self._version
 
 	@readonly
 	def configuration(self) -> str:
 		"""
-		Read-only property to return the configuration of the compiler.
+		Read-only property to access the configuration of the compiler (:attr:`_configuration`).
 
-		:return: The compiler's configuration.
+		:returns: The compiler's configuration.
 		"""
 		return self._configuration
 
 	@readonly
 	def options(self) -> str:
 		"""
-		Read-only property to return the options of the compiler.
+		Read-only property to access the options of the compiler (:attr:`_options`).
 
-		:return: The compiler's options.
+		:returns: The compiler's options.
 		"""
 		return self._options
 
@@ -565,23 +587,28 @@ class Build(SelfDescriptive):
 	@readonly
 	def date(self) -> date:
 		"""
-		Read-only property to return the date of the build.
+		Read-only property to access the date of the build (:attr:`_date`).
 
-		:return: Date of the build as :class:`date`.
+		:returns: Date of the build as :class:`date`.
 		"""
 		return self._date
 
 	@readonly
 	def time(self) -> time:
 		"""
-		Read-only property to return the time of the build.
+		Read-only property to access the time of the build (:attr:`_time`).
 
-		:return: Time of the build as :class:`date`.
+		:returns: Time of the build as :class:`date`.
 		"""
 		return self._time
 
 	@readonly
 	def compiler(self) -> Compiler:
+		"""
+		Read-only property to access the compiler used for the build (:attr:`_compiler`).
+
+		:returns: Compiler information.
+		"""
 		return self._compiler
 
 
@@ -607,19 +634,27 @@ class Platform(SelfDescriptive):
 
 	@readonly
 	def ci_service(self) -> str:
+		"""
+		Read-only property to access the name of the CI service (:attr:`_ciService`).
+
+		:returns: Name of the CI service.
+		"""
 		return self._ciService
 
 
 @export
 class BaseService(metaclass=ExtendedType):
-	"""Base-class to collect platform and environment information from e.g. environment variables."""
+	"""
+	Base-class to collect platform and environment information.
+
+	The information is read e.g. from environment variables.
+	"""
 
 	# @abstractmethod
 	def GetPlatform(self) -> Platform:  # type: ignore[empty-body]
 		"""
 		.. todo::
 		   getPlatform needs documentation
-
 		"""
 
 
@@ -692,14 +727,28 @@ class Versioning(ILineTerminal, GitHelperMixin):
 
 	@readonly
 	def Variables(self) -> dict[str, Any]:
+		"""
+		Read-only property to access the collected variables (:attr:`_variables`).
+
+		:returns: Variable names and their values, e.g. ``tool``, ``git`` or ``project``.
+		"""
 		return self._variables
 
 	@readonly
 	def Platform(self) -> Platforms:
+		"""
+		Read-only property to access the detected platform (:attr:`_platform`).
+
+		:returns: Local workstation or CI service, the program runs on.
+		"""
 		return self._platform
 
 	def LoadDataFromConfiguration(self, config: Configuration) -> None:
-		"""Preload versioning information from a configuration file."""
+		"""
+		Preload versioning information from a configuration file.
+
+		:param config: Configuration read from the configuration file.
+		"""
 
 		self._variables["version"] = self.GetVersion(config.project)
 		self._variables["project"] = self.GetProject(config.project)

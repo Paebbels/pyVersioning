@@ -55,7 +55,7 @@ class GitHub(CIService):
 		"""
 		Returns the Git hash (SHA1 - 160-bit) as a string.
 
-		:return:              Git hash as a hex formated string (40 characters).
+		:returns:             Git hash as a hex formated string (40 characters).
 		:raises ServiceError: If environment variable ``GITHUB_SHA`` was not found.
 		"""
 		try:
@@ -65,11 +65,10 @@ class GitHub(CIService):
 
 	def GetGitBranch(self) -> Nullable[str]:
 		"""
-		Returns Git branch name or ``None`` is not checked out on a branch.
+		Returns Git branch name or ``None``, if not checked out on a branch.
 
-		:return:              Git branch name or ``None``.
-		:raises ServiceError: If environment variable ``GITHUB_REF`` was not found or reference doesn't start with
-		                      ``refs/heads/``.
+		:returns: Git branch name or ``None``.
+		          ``refs/heads/``.
 		"""
 		branchPrefix = "refs/heads/"
 
@@ -86,9 +85,8 @@ class GitHub(CIService):
 		"""
 		Returns Git tag name or ``None`` is not checked out on a tag.
 
-		:return:              Git tag name or ``None``.
-		:raises ServiceError: If environment variable ``GITHUB_REF`` was not found or reference doesn't start with
-		                      ``refs/tags/``.
+		:returns: Git tag name or ``None``.
+		          ``refs/tags/``.
 		"""
 		tagPrefix = "refs/tags/"
 
@@ -105,7 +103,7 @@ class GitHub(CIService):
 		"""
 		Returns the Git repository's name ``<owner>/<repository>``.
 
-		:return:              Git repository's name.
+		:returns:             Git repository's name.
 		:raises ServiceError: If environment variable ``GITHUB_REPOSITORY`` was not found.
 		"""
 		try:

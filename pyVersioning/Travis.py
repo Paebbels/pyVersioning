@@ -56,7 +56,7 @@ class Travis(CIService):
 		"""
 		Returns the Git hash (SHA1 - 160-bit) as a string.
 
-		:return:              Git hash as a hex formated string (40 characters).
+		:returns:             Git hash as a hex formated string (40 characters).
 		:raises ServiceError: If environment variable ``TRAVIS_COMMIT`` was not found.
 		"""
 		try:
@@ -66,10 +66,9 @@ class Travis(CIService):
 
 	def GetGitBranch(self) -> Nullable[str]:
 		"""
-		Returns Git branch name or ``None`` is not checked out on a branch.
+		Returns Git branch name or ``None``, if not checked out on a branch.
 
-		:return:              Git branch name or ``None``.
-		:raises ServiceError: If environment variable ``TRAVIS_BRANCH`` was not found.
+		:returns: Git branch name or ``None``.
 		"""
 		try:
 			return environ["TRAVIS_BRANCH"]
@@ -78,10 +77,9 @@ class Travis(CIService):
 
 	def GetGitTag(self) -> Nullable[str]:
 		"""
-		Returns Git tag name or ``None`` is not checked out on a branch.
+		Returns Git tag name or ``None``, if not checked out on a branch.
 
-		:return:              Git tag name or ``None``.
-		:raises ServiceError: If environment variable ``TRAVIS_TAG`` was not found.
+		:returns: Git tag name or ``None``.
 		"""
 		try:
 			return environ["TRAVIS_TAG"]
@@ -92,7 +90,7 @@ class Travis(CIService):
 		"""
 		Returns the Git repository's slug ``<owner>/<repository>``.
 
-		:return:              Git repository's slug.
+		:returns:             Git repository's slug.
 		:raises ServiceError: If environment variable ``TRAVIS_REPO_SLUG`` was not found.
 		"""
 		try:

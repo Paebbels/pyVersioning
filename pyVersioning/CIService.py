@@ -57,9 +57,13 @@ class CIService(BaseService, GitHelperMixin):
 
 	def GetEnvironment(self) -> dict[str, str]:
 		"""
-		.. todo::
-		   getEnvironment needs documentation
+		Return the CI service's environment variables.
 
+		Selected are the variables whose names start with a prefix of :data:`ENV_INCLUDE_FILTER` and don't end with a
+		suffix of :data:`ENV_EXCLUDE_FILTER`, plus the variables named in :data:`ENV_INCLUDES`, minus those named in
+		:data:`ENV_EXCLUDES`.
+
+		:returns: Variable names and their values.
 		"""
 
 		filteredEnv = {key: value for (key, value) in environ.items() if key.startswith(self.ENV_INCLUDE_FILTER) and not key.endswith(self.ENV_EXCLUDE_FILTER)}  # pylint: disable=line-too-long
@@ -102,7 +106,7 @@ class CIService(BaseService, GitHelperMixin):
 		"""
 		Returns the Git hash (SHA1 - 160-bit) as a string.
 
-		:return:                  Git hash as a hex formated string (40 characters).
+		:returns: Git hash as a hex formated string (40 characters).
 		"""
 
 	# @abstractmethod
@@ -110,7 +114,7 @@ class CIService(BaseService, GitHelperMixin):
 		"""
 		Returns the commit date as a :class:`~datetime.datetime`.
 
-		:return:                  Git commit date as :class:`~datetime.datetime`.
+		:returns: Git commit date as :class:`~datetime.datetime`.
 		"""
 		datetimeString = self.ExecuteGitShow(GitShowCommand.CommitDateTime, self.GetGitHash())
 		return datetime.fromtimestamp(int(datetimeString))
@@ -118,17 +122,17 @@ class CIService(BaseService, GitHelperMixin):
 	@abstractmethod
 	def GetGitBranch(self) -> Nullable[str]:  # type: ignore[empty-body]
 		"""
-		Returns Git branch name or ``None`` is not checked out on a branch.
+		Returns Git branch name or ``None``, if not checked out on a branch.
 
-		:return:                  Git branch name or ``None``.
+		:returns: Git branch name or ``None``.
 		"""
 
 	@abstractmethod
 	def GetGitTag(self) -> Nullable[str]:  # type: ignore[empty-body]
 		"""
-		Returns Git tag name or ``None`` is not checked out on a branch.
+		Returns Git tag name or ``None``, if not checked out on a branch.
 
-		:return:                  Git tag name or ``None``.
+		:returns: Git tag name or ``None``.
 		"""
 
 	@abstractmethod
@@ -136,7 +140,7 @@ class CIService(BaseService, GitHelperMixin):
 		"""
 		Returns the Git repository URL.
 
-		:return:                  Git repository URL.
+		:returns: Git repository URL.
 		"""
 
 

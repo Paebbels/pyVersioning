@@ -30,7 +30,7 @@
 #
 """pyVersioning configuration file in YAML format."""
 from pathlib               import Path
-from typing                import Dict, Optional as Nullable
+from typing                import Optional as Nullable
 
 from ruamel.yaml           import YAML
 from pyTooling.Decorators  import export
@@ -63,7 +63,7 @@ class Project(Base):
 	variant: Nullable[str]
 	version: Nullable[SemanticVersion]
 
-	def __init__(self, root: 'Base', parent: 'Base', settings: Dict) -> None:
+	def __init__(self, root: 'Base', parent: 'Base', settings: dict) -> None:
 		super().__init__(root, parent)
 
 		self.name =    settings["name"]
@@ -79,7 +79,7 @@ class Compiler(Base):
 	configuration: str
 	options:       str
 
-	def __init__(self, root: 'Base', parent: 'Base', settings: Dict) -> None:
+	def __init__(self, root: 'Base', parent: 'Base', settings: dict) -> None:
 		super().__init__(root, parent)
 
 		self.name =          settings["name"]
@@ -93,7 +93,7 @@ class Build(Base):
 
 	compiler: Nullable[Compiler]
 
-	def __init__(self, root: 'Base', parent: 'Base', settings: Dict) -> None:
+	def __init__(self, root: 'Base', parent: 'Base', settings: dict) -> None:
 		super().__init__(root, parent)
 
 		self.compiler = Compiler(root, self, settings["compiler"]) if "compiler" in settings else None

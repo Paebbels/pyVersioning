@@ -32,7 +32,7 @@
 from dataclasses           import make_dataclass
 from datetime              import datetime
 from os                    import environ
-from typing                import Dict, Optional as Nullable, Tuple
+from typing                import Optional as Nullable
 
 from pyTooling.Decorators  import export
 from pyTooling.MetaClasses import abstractmethod
@@ -50,12 +50,12 @@ class ServiceError(VersioningException):
 class CIService(BaseService, GitHelperMixin):
 	"""Base-class to collect Git and other platform and environment information from CI service environment variables."""
 
-	ENV_INCLUDE_FILTER: Tuple[str, ...] = ()
-	ENV_EXCLUDE_FILTER: Tuple[str, ...] = ()
-	ENV_INCLUDES: Tuple[str, ...] =       ()
-	ENV_EXCLUDES: Tuple[str, ...] =       ()
+	ENV_INCLUDE_FILTER: tuple[str, ...] = ()
+	ENV_EXCLUDE_FILTER: tuple[str, ...] = ()
+	ENV_INCLUDES: tuple[str, ...] =       ()
+	ENV_EXCLUDES: tuple[str, ...] =       ()
 
-	def GetEnvironment(self) -> Dict[str, str]:
+	def GetEnvironment(self) -> dict[str, str]:
 		"""
 		.. todo::
 		   getEnvironment needs documentation

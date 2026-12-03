@@ -32,7 +32,6 @@
 from io               import StringIO
 from json             import loads as json_loads
 from re               import compile as re_compile
-from typing           import Tuple
 from unittest         import TestCase
 from unittest.mock    import patch
 
@@ -49,7 +48,7 @@ if __name__ == "__main__":
 
 class Application(TestCase):
 	@staticmethod
-	def _PrintToStdOutAndStdErr(out: StringIO, err: StringIO, stdoutEnd: str = "") -> Tuple[str, str]:
+	def _PrintToStdOutAndStdErr(out: StringIO, err: StringIO, stdoutEnd: str = "") -> tuple[str, str]:
 		out.seek(0)
 		err.seek(0)
 

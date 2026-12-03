@@ -30,7 +30,7 @@
 #
 """Travis  specific code to collect the build environment."""
 from os                     import environ
-from typing                 import Optional as Nullable, Dict
+from typing                 import Optional as Nullable
 
 from pyTooling.Decorators   import export
 
@@ -49,7 +49,7 @@ class Travis(CIService):
 	def GetPlatform(self) -> Platform:
 		return Platform("travis")
 
-	def GetEnvironment(self) -> Dict[str, str]:
+	def GetEnvironment(self) -> dict[str, str]:
 		return {}
 
 	def GetGitHash(self) -> str:

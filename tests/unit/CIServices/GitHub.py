@@ -30,7 +30,7 @@
 #
 """Unit tests for GitLab CI."""
 from os     import environ as os_environ
-from typing import Any, Dict
+from typing import Any
 
 from pytest import mark
 
@@ -45,8 +45,8 @@ if __name__ == "__main__":
 
 class GitHubEnvironment(TestCase):
 	@staticmethod
-	def _getServiceEnvironment(**kwargs: Any) -> Dict[str, str]:
-		env: Dict[str, str] = {k: v for k, v in os_environ.items()}
+	def _getServiceEnvironment(**kwargs: Any) -> dict[str, str]:
+		env: dict[str, str] = {k: v for k, v in os_environ.items()}
 
 		if len(kwargs) == 0:
 			env["CI"] =                "YES"

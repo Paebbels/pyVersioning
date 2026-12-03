@@ -30,7 +30,7 @@
 #
 """Unit tests for GitLab CI."""
 from subprocess         import run as subprocess_run, PIPE as subprocess_PIPE, STDOUT as subprocess_STDOUT, CalledProcessError
-from typing             import Any, Optional as Nullable, Tuple, List, Dict
+from typing             import Any, Optional as Nullable
 from unittest           import TestCase as ut_TestCase
 
 from pyTooling.Platform import CurrentPlatform
@@ -44,11 +44,11 @@ if __name__ == "__main__":
 
 class TestCase(ut_TestCase):
 	@classmethod
-	def _getServiceEnvironment(cls, **kwargs: Any) -> Dict[str, str]:
+	def _getServiceEnvironment(cls, **kwargs: Any) -> dict[str, str]:
 		raise NotImplementedError()
 
 	@classmethod
-	def _getExecutable(cls, command: Nullable[str] = None, *args: Any) -> List[str]:
+	def _getExecutable(cls, command: Nullable[str] = None, *args: Any) -> list[str]:
 		if CurrentPlatform.IsNativeWindows:
 			callArgs = ["py", f"-{CurrentPlatform.PythonVersion.Major}.{CurrentPlatform.PythonVersion.Minor}"]
 		else:
@@ -64,7 +64,7 @@ class TestCase(ut_TestCase):
 		return callArgs
 
 	@classmethod
-	def _run(cls, command: Nullable[str] = None, *args: Any) -> Tuple[str, str]:
+	def _run(cls, command: Nullable[str] = None, *args: Any) -> tuple[str, str]:
 		try:
 			prog = subprocess_run(
 				args=cls._getExecutable(command, *args),

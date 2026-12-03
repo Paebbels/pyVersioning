@@ -43,7 +43,7 @@ from datetime                   import date, time, datetime
 from enum                       import Enum, auto
 from os                         import environ
 from subprocess                 import run as subprocess_run, PIPE, CalledProcessError
-from typing                     import Union, Any, Dict, Tuple, ClassVar, Generator, Optional as Nullable, List
+from typing                     import Union, Any, ClassVar, Generator, Optional as Nullable
 
 from pyTooling.Common           import getTypeName
 from pyTooling.Decorators       import export, readonly
@@ -68,7 +68,7 @@ class VersioningException(Exception):
 		return hasattr(self, "__notes__") and self.__notes__ is not None and len(self.__notes__) > 0
 
 	@readonly
-	def Notes(self) -> Tuple[str, ...]:
+	def Notes(self) -> tuple[str, ...]:
 		"""
 		Read-only property to access warning's attached notes.
 
@@ -98,13 +98,13 @@ class ToolError(VersioningException):
 @export
 class SelfDescriptive(metaclass=ExtendedType, slots=True, mixin=True):
 	# TODO: could this be filled with a decorator?
-	_PUBLIC: ClassVar[Tuple[str, ...]]
+	_PUBLIC: ClassVar[tuple[str, ...]]
 
 	def Keys(self) -> Generator[str, None, None]:
 		for element in self._PUBLIC:
 			yield element
 
-	def KeyValuePairs(self) -> Generator[Tuple[str, Any], None, None]:
+	def KeyValuePairs(self) -> Generator[tuple[str, Any], None, None]:
 		for element in self._PUBLIC:
 			value = self.__getattribute__(element)
 			yield element, value
@@ -117,7 +117,7 @@ class Tool(SelfDescriptive):
 	_name:    str              #: Name of pyVersioning
 	_version: SemanticVersion  #: Version of the pyVersioning
 
-	_PUBLIC:  ClassVar[Tuple[str, ...]] = ("name", "version")
+	_PUBLIC:  ClassVar[tuple[str, ...]] = ("name", "version")
 
 	def __init__(self, name: str, version: SemanticVersion) -> None:
 		"""
@@ -162,7 +162,7 @@ class Date(date, SelfDescriptive):
 	This data structure class describes a date (dd.mm.yyyy).
 	"""
 
-	_PUBLIC: ClassVar[Tuple[str, ...]] = ("day", "month", "year")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("day", "month", "year")
 
 
 @export
@@ -171,7 +171,7 @@ class Time(time, SelfDescriptive):
 	This data structure class describes a time (hh:mm:ss).
 	"""
 
-	_PUBLIC: ClassVar[Tuple[str, ...]] = ("hour", "minute", "second")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("hour", "minute", "second")
 
 
 @export
@@ -185,7 +185,7 @@ class Person(SelfDescriptive):
 	_name:  str    #: Name of the person.
 	_email: str    #: Email address of the person.
 
-	_PUBLIC: ClassVar[Tuple[str, ...]] = ("name", "email")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "email")
 
 	def __init__(self, name: str, email: str) -> None:
 		"""
@@ -239,7 +239,7 @@ class Commit(SelfDescriptive):
 	_comment:   str
 	_oneline:   Union[str,  bool] = False
 
-	_PUBLIC: ClassVar[Tuple[str, ...]] = ("hash", "date", "time", "author", "committer", "comment", "oneline")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("hash", "date", "time", "author", "committer", "comment", "oneline")
 
 	def __init__(self, hash: str, date: date, time: time, author: Person, committer: Person, comment: str) -> None:
 		"""
@@ -340,7 +340,7 @@ class Git(SelfDescriptive):
 	_branch:     str     #: Git branch
 	_repository: str     #: Git repository URL
 
-	_PUBLIC: ClassVar[Tuple[str, ...]] = ("commit", "reference", "tag", "branch", "repository")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("commit", "reference", "tag", "branch", "repository")
 
 	def __init__(self, commit: Commit, repository: str, tag: str = "", branch: str = "") -> None:
 		self._commit = commit
@@ -419,7 +419,7 @@ class Project(SelfDescriptive):
 	_variant:  str                #: Variant of the project.
 	_version:  SemanticVersion    #: Version of the project.
 
-	_PUBLIC: ClassVar[Tuple[str, ...]] = ("name", "variant", "version")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "variant", "version")
 
 	def __init__(
 		self,
@@ -482,7 +482,7 @@ class Compiler(SelfDescriptive):
 	_configuration: str              #: Compiler configuration.
 	_options:       str              #: Compiler options (compiler flags).
 
-	_PUBLIC: ClassVar[Tuple[str, ...]] = ("name", "version", "configuration", "options")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("name", "version", "configuration", "options")
 
 	def __init__(
 		self,
@@ -555,7 +555,7 @@ class Build(SelfDescriptive):
 	_time:     time      #: Build time.
 	_compiler: Compiler  #: Use compiler (and options) for the build.
 
-	_PUBLIC: ClassVar[Tuple[str, ...]] = ("date", "time", "compiler")
+	_PUBLIC: ClassVar[tuple[str, ...]] = ("date", "time", "compiler")
 
 	def __init__(self, date: date, time: time, compiler: Compiler) -> None:
 		self._date = date
@@ -600,7 +600,7 @@ class Platform(SelfDescriptive):
 	""".. todo:: Platform needs documentation"""
 
 	_ciService: str
-	_PUBLIC:  ClassVar[Tuple[str, ...]] = ('ci_service', )
+	_PUBLIC:  ClassVar[tuple[str, ...]] = ('ci_service', )
 
 	def __init__(self, ciService: str) -> None:
 		self._ciService = ciService
@@ -666,7 +666,7 @@ class GitHelperMixin(metaclass=ExtendedType, mixin=True):
 
 @export
 class Versioning(ILineTerminal, GitHelperMixin):
-	_variables: Dict[str, Any]
+	_variables: dict[str, Any]
 	_platform:  Platforms = Platforms.Workstation
 	_service:   BaseService
 
@@ -691,7 +691,7 @@ class Versioning(ILineTerminal, GitHelperMixin):
 		self.WriteDebug(f"Detected platform: {self._platform.name}")
 
 	@readonly
-	def Variables(self) -> Dict[str, Any]:
+	def Variables(self) -> dict[str, Any]:
 		return self._variables
 
 	@readonly
@@ -939,7 +939,7 @@ class Versioning(ILineTerminal, GitHelperMixin):
 			key = key.replace(" ", "_")
 			env[key] = value
 
-		def func(s) -> Generator[Tuple[str, Any], None, None]:
+		def func(s) -> Generator[tuple[str, Any], None, None]:
 			for e in env.keys():
 				yield e, s.__getattribute__(e)
 

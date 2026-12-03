@@ -33,7 +33,7 @@ from json               import loads, JSONDecodeError
 from os                 import environ as os_environ
 from pathlib            import Path
 from re                 import compile as re_compile
-from typing             import Any, Dict
+from typing             import Any
 
 from pyTooling.Platform import CurrentPlatform, Platforms
 from pytest             import mark
@@ -51,8 +51,8 @@ if __name__ == "__main__":
 
 class LocalEnvironment(TestCase):
 	@classmethod
-	def _getServiceEnvironment(cls, **kwargs: Any) -> Dict[str, str]:
-		env: Dict[str, str] = {k: v for k, v in os_environ.items()}
+	def _getServiceEnvironment(cls, **kwargs: Any) -> dict[str, str]:
+		env: dict[str, str] = {k: v for k, v in os_environ.items()}
 
 		# Remove GitHub variables
 		if "GITHUB_ACTIONS" in env:

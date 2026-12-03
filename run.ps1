@@ -39,7 +39,7 @@ Param(
 
 $ProjectName =    "pyVersioning"
 $PackageName =    $ProjectName
-$PackageVersion = "0.18.5"
+$PackageVersion = "0.19.0"
 $PythonVersion =  "3.14"
 $LaTeXDocument =  "${ProjectName}.tex"
 

@@ -122,40 +122,22 @@ modindex_common_prefix = [
 # ==============================================================================
 # Options for LaTeX / PDF output
 # ==============================================================================
-preamblePath = Path("preamble.tex")
-try:
-	with preamblePath.open("r", encoding="utf-8") as fileHandle:
-		latexPreamble = fileHandle.read()
-except Exception as ex:
-	print(f"[ERROR:] While reading '{preamblePath}'.")
-	print(ex)
-	latexPreamble = ""
-
 latex_engine = "lualatex"
 latex_use_xindy = False
 latex_elements = {
-	"papersize": "a4paper",      # The paper size ('letterpaper' or 'a4paper').
-	"pointsize": "10pt",         # The font size ('10pt', '11pt' or '12pt').
-	"inputenc":   "",            # Let LuaLaTeX handle input encoding
-	"utf8extra":  "",
+	"papersize":   "a4paper",      # The paper size ('letterpaper' or 'a4paper').
+	"pointsize":   "10pt",         # The font size ('10pt', '11pt' or '12pt').
+	"inputenc":    "",             # Let LuaLaTeX handle input encoding
+	"utf8extra":   "",
+	"polyglossia": "",
+	"babel":      r"\usepackage[english]{babel}",
 	"fontenc":    r"\usepackage{fontspec}",  # Disable the default T1 font encoding (Essential for LuaLaTeX)
 	"fontpkg":    dedent("""\
-		% Set Main fonts
-		\\usepackage{libertinus-otf}
-
-		% Set Math font
-		\\usepackage{unicode-math}
-		\\setmathfont{LibertinusMath}
-
-		% Set Symbol font
-		\\usepackage{newunicodechar}
-		\\newfontfamily{\\emojifont}[Renderer=OpenType]{NotoColorEmoji.ttf}
+		\\usepackage[fontfamily=libertinus]{pytooling}
 	"""),
 	"passoptionstopackages": dedent("""\
 		\\PassOptionsToPackage{verbatimvisiblespace=\\ }{sphinx}
 	"""),
-	"preamble":  latexPreamble,  # Additional stuff for the LaTeX preamble.
-	#'figure_align': 'htbp',     # Latex figure (float) alignment
 	"makeindex":  r"\usepackage[columns=1]{idxlayout}\makeindex",
 	"printindex": r"\def\twocolumn[#1]{#1}\printindex",
 }

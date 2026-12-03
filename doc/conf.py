@@ -5,7 +5,7 @@ from sys import path as sys_path
 from os.path import abspath
 from pathlib import Path
 from json import loads
-from typing import Dict
+from textwrap import dedent
 
 from pyTooling.Packaging import extractVersionInformation
 
@@ -23,6 +23,7 @@ sys_path.insert(0, abspath("../pyVersioning"))
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
 # built documents.
+# TODO: compare to pyTooling
 project = "pyVersioning"
 directoryName = project.replace('.', '/')
 
@@ -119,35 +120,24 @@ modindex_common_prefix = [
 # ==============================================================================
 # Options for LaTeX / PDF output
 # ==============================================================================
-from textwrap import dedent
-
+latex_engine = "lualatex"
+latex_use_xindy = False
 latex_elements = {
-	# The paper size ('letterpaper' or 'a4paper').
-	"papersize": "a4paper",
-
-	# The font size ('10pt', '11pt' or '12pt').
-	#'pointsize': '10pt',
-
-	# Additional stuff for the LaTeX preamble.
-	"preamble": dedent(r"""
-		% ================================================================================
-		% User defined additional preamble code
-		% ================================================================================
-		% Add more Unicode characters for pdfLaTeX.
-		% - Alternatively, compile with XeLaTeX or LuaLaTeX.
-		% - https://GitHub.com/sphinx-doc/sphinx/issues/3511
-		%
-		\ifdefined\DeclareUnicodeCharacter
-			\DeclareUnicodeCharacter{2265}{$\geq$}
-			\DeclareUnicodeCharacter{21D2}{$\Rightarrow$}
-		\fi
-
-
-		% ================================================================================
-		"""),
-
-	# Latex figure (float) alignment
-	#'figure_align': 'htbp',
+	"papersize":   "a4paper",      # The paper size ('letterpaper' or 'a4paper').
+	"pointsize":   "10pt",         # The font size ('10pt', '11pt' or '12pt').
+	"inputenc":    "",             # Let LuaLaTeX handle input encoding
+	"utf8extra":   "",
+	"polyglossia": "",
+	"babel":      r"\usepackage[english]{babel}",
+	"fontenc":    r"\usepackage{fontspec}",  # Disable the default T1 font encoding (Essential for LuaLaTeX)
+	"fontpkg":    dedent("""\
+		\\usepackage[fontfamily=libertinus]{pytooling}
+	"""),
+	"passoptionstopackages": dedent("""\
+		\\PassOptionsToPackage{verbatimvisiblespace=\\ }{sphinx}
+	"""),
+	"makeindex":  r"\usepackage[columns=1]{idxlayout}\makeindex",
+	"printindex": r"\def\twocolumn[#1]{#1}\printindex",
 }
 
 # Grouping the document tree into LaTeX files. List of tuples
@@ -185,8 +175,8 @@ extensions = [
 	"sphinx_copybutton",
 	"sphinx_autodoc_typehints",
 	"autoapi.sphinx",
-	"sphinx_reports",
 # User defined extensions
+	"pyTooling.Sphinx",
 ]
 
 
@@ -236,6 +226,8 @@ graphviz_output_format = "svg"
 # ==============================================================================
 # SphinxContrib.Mermaid
 # ==============================================================================
+mermaid_cmd = "mmdc"
+mermaid_cmd_shell = True
 mermaid_params = [
 	'--backgroundColor', 'transparent',
 ]
@@ -263,30 +255,48 @@ todo_link_only = True
 
 
 # ==============================================================================
-# sphinx-reports
+# pyTooling.Sphinx - reports of domain 'report'
 # ==============================================================================
-report_unittest_testsuites = {
+pyTooling_Unittest_Testsuites = {
 	"src": {
 		"name":        f"{project}",
 		"xml_report":  "../report/unit/unittest.xml",
+		"pages":       "unittests/src",
 	}
 }
-report_codecov_packages = {
+pyTooling_CodeCoverage_Packages = {
 	"src": {
 		"name":        f"{project}",
 		"json_report": "../report/coverage/coverage.json",
+		"sources":     "..",
+		"pages":       "coverage/src",
 		"fail_below":  80,
 		"levels":      "default"
 	}
 }
-report_doccov_packages = {
+pyTooling_DocCoverage_Packages = {
 	"src": {
 		"name":       f"{project}",
 		"directory":  f"../{directoryName}",
+		"pages":      "doccoverage/src",
 		"fail_below": 80,
 		"levels":     "default"
 	}
 }
+
+
+# ==============================================================================
+# pyTooling.Sphinx - dependency tables
+# ==============================================================================
+pyTooling_Dependency_Requirements = {
+	"package":       {"file":      "../requirements.txt"},
+	"testing":       {"file":      "../tests/requirements.txt"},
+	"apptest":       {"file":      "../tests/app/requirements.txt"},
+	"documentation": {"file":      "requirements.txt"},
+	"packaging":     {"pyproject": True},
+	"publishing":    {"file":      "../dist/requirements.txt"},
+}
+pyTooling_Dependency_PackageOverrides = "Dependency.PackageOverrides.yaml"
 
 
 # ==============================================================================
@@ -298,7 +308,7 @@ report_doccov_packages = {
 # ==============================================================================
 # AutoAPI.Sphinx
 # ==============================================================================
-def recurse(directory: Path, moduleName: str, outputDirectory: Path, moduleDict: Dict):
+def recurse(directory: Path, moduleName: str, outputDirectory: Path, moduleDict: dict):
 	for d in directory.iterdir():
 		if d.is_dir() and d.name != "__pycache__":
 			# print(f"Adding package rule for '{moduleName}.{d.name}'")

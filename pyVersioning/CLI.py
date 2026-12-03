@@ -33,6 +33,7 @@ from argparse                                 import RawDescriptionHelpFormatter
 from collections                              import namedtuple
 from pathlib                                  import Path
 from textwrap                                 import dedent
+from types                                    import ModuleType
 from typing                                   import ClassVar, NoReturn, Optional as Nullable
 
 from pyTooling.Attributes                     import Entity
@@ -45,7 +46,7 @@ from pyTooling.Attributes.ArgParse.ValuedFlag import LongValuedFlag
 from pyTooling.Platform                       import CurrentPlatform
 from pyTooling.TerminalUI                     import TerminalApplication, Severity, Mode
 
-from pyVersioning                             import __version__, __author__, __email__, __copyright__, __license__
+import pyVersioning
 from pyVersioning                             import Versioning, Platforms, Project, SelfDescriptive
 from pyVersioning.Configuration               import Configuration
 
@@ -103,7 +104,8 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	"""
 	pyVersioning's command line interface application class.
 	"""
-	HEADLINE:     ClassVar[str] = "Version file generator."  #: Headline of the application.
+	HEADLINE:      ClassVar[str]        = "Version file generator."  #: Headline of the application.
+	DUNDER_MODULE: ClassVar[ModuleType] = pyVersioning               #: Package with the dunder variables.
 
 	__configFile: Path
 	_config:      Nullable[Configuration]
@@ -161,19 +163,6 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 
 		self.Exit()
 
-	def _PrintHeadline(self) -> None:
-		"""Helper method to print the program headline."""
-		self.WriteNormal("{HEADLINE}{line}".format(line="=" * 80, **TerminalApplication.FOREGROUND))
-		self.WriteNormal("{HEADLINE}{headline: ^80s}".format(headline=self.HEADLINE, **TerminalApplication.FOREGROUND))
-		self.WriteNormal("{HEADLINE}{line}".format(line="=" * 80, **TerminalApplication.FOREGROUND))
-
-	def _PrintVersion(self) -> None:
-		"""Helper method to print the version information."""
-		self.WriteNormal(f"Author:    {__author__} ({__email__})")
-		self.WriteNormal(f"Copyright: {__copyright__}")
-		self.WriteNormal(f"License:   {__license__}")
-		self.WriteNormal(f"Version:   {__version__}")
-
 	@DefaultHandler()
 	@FlagArgument(short="-v", long="--verbose", dest="Verbose", help="Print verbose messages.")
 	@FlagArgument(short="-d", long="--debug", dest="Debug", help="Print debug messages.")
@@ -210,7 +199,7 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 		"""Handle program calls for command ``version``."""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)
 		self._PrintHeadline()
-		self._PrintVersion()
+		self._PrintVersion("pyVersioning")
 
 	@CommandHandler("variables", help="Print all available variables.")
 	@ProjectAttributeGroup("dummy")

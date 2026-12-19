@@ -11,7 +11,7 @@
 #                                                                                                                      #
 # License:                                                                                                             #
 # ==================================================================================================================== #
-# Copyright 2020-2026 Patrick Lehmann - Bötzingen, Germany                                                             #
+# Copyright 2020-2026 Patrick Lehmann - Boetzingen, Germany                                                            #
 #                                                                                                                      #
 # Licensed under the Apache License, Version 2.0 (the "License");                                                      #
 # you may not use this file except in compliance with the License.                                                     #
@@ -28,22 +28,25 @@
 # SPDX-License-Identifier: Apache-2.0                                                                                  #
 # ==================================================================================================================== #
 #
-from argparse    import RawDescriptionHelpFormatter, Namespace, ArgumentError
-from collections import namedtuple
-from pathlib     import Path
-from textwrap    import dedent
-from typing      import NoReturn, Optional as Nullable
+from argparse                                 import RawDescriptionHelpFormatter, Namespace, ArgumentError, \
+                                                     ArgumentParser
+from collections                              import namedtuple
+from pathlib                                  import Path
+from textwrap                                 import dedent
+from types                                    import ModuleType
+from typing                                   import ClassVar, NoReturn, Optional as Nullable
 
 from pyTooling.Attributes                     import Entity
 from pyTooling.Decorators                     import export
-from pyTooling.Attributes.ArgParse            import ArgParseHelperMixin, CommandGroupAttribute
-from pyTooling.Attributes.ArgParse            import DefaultHandler, CommandHandler
+from pyTooling.Attributes.ArgParse            import ArgParseHelperMixin, CommandGroupAttribute, DefaultHandler, \
+                                                     CommandHandler
 from pyTooling.Attributes.ArgParse.Argument   import StringArgument, PathArgument
 from pyTooling.Attributes.ArgParse.Flag       import FlagArgument
 from pyTooling.Attributes.ArgParse.ValuedFlag import LongValuedFlag
+from pyTooling.Platform                       import CurrentPlatform
 from pyTooling.TerminalUI                     import TerminalApplication, Severity, Mode
 
-from pyVersioning                             import __version__, __author__, __email__, __copyright__, __license__
+import pyVersioning
 from pyVersioning                             import Versioning, Platforms, Project, SelfDescriptive
 from pyVersioning.Configuration               import Configuration
 
@@ -101,17 +104,15 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	"""
 	pyVersioning's command line interface application class.
 	"""
-	# TODO: First: fix bug in pyTooling
-	# HeadLine:     ClassVar[str] = "Version file generator."
+	HEADLINE:      ClassVar[str]        = "Version file generator."  #: Headline of the application.
+	DUNDER_MODULE: ClassVar[ModuleType] = pyVersioning               #: Package with the dunder variables.
 
-	__configFile: Path
-	_config:      Nullable[Configuration]
-	_versioning:  Nullable[Versioning]
+	__configFile: Path                     #: Path to the configuration file.
+	_config:      Nullable[Configuration]  #: Configuration read from the configuration file.
+	_versioning:  Nullable[Versioning]     #: Collected versioning information.
 
 	def __init__(self) -> None:
 		super().__init__(Mode.TextToStdOut_ErrorsToStdErr)
-
-		self.__class__.HeadLine = "Version file generator."
 
 		self.__configFile = Path(".pyVersioning.yml")
 		self._config = None
@@ -119,7 +120,7 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 
 		ArgParseHelperMixin.__init__(
 			self,
-			description=self.HeadLine,
+			description=self.HEADLINE,
 			formatter_class=RawDescriptionHelpFormatter,
 			add_help=False,
 			exit_on_error=False
@@ -162,25 +163,16 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 
 		self.Exit()
 
-	def _PrintHeadline(self) -> None:
-		"""Helper method to print the program headline."""
-		self.WriteNormal("{HEADLINE}{line}".format(line="=" * 80, **TerminalApplication.Foreground))
-		self.WriteNormal("{HEADLINE}{headline: ^80s}".format(headline=self.HeadLine, **TerminalApplication.Foreground))
-		self.WriteNormal("{HEADLINE}{line}".format(line="=" * 80, **TerminalApplication.Foreground))
-
-	def _PrintVersion(self) -> None:
-		"""Helper method to print the version information."""
-		self.WriteNormal(f"Author:    {__author__} ({__email__})")
-		self.WriteNormal(f"Copyright: {__copyright__}")
-		self.WriteNormal(f"License:   {__license__}")
-		self.WriteNormal(f"Version:   {__version__}")
-
 	@DefaultHandler()
 	@FlagArgument(short="-v", long="--verbose", dest="Verbose", help="Print verbose messages.")
 	@FlagArgument(short="-d", long="--debug", dest="Debug", help="Print debug messages.")
 	@LongValuedFlag("--config-file", dest="ConfigFile", metaName="<pyVersioning.yaml>", optional=True, help="Path to pyVersioning.yaml .")
 	def HandleDefault(self, args: Namespace) -> None:
-		"""Handle program calls for no given command."""
+		"""
+		Handle program calls for no given command.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)
 		self._PrintHeadline()
 		self._PrintVersion()
@@ -190,7 +182,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@CommandHandler("help", help="Display help page(s) for the given command name.")
 	@StringArgument(dest="Command", metaName="Command", optional=True, help="Print help page(s) for a command.")
 	def HandleHelp(self, args: Namespace) -> None:
-		"""Handle program calls for command ``help``."""
+		"""
+		Handle program calls for command ``help``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)
 		self._PrintHeadline()
 		self._PrintVersion()
@@ -208,16 +204,24 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 
 	@CommandHandler("version", help="Display version information.", description="Display version information.")
 	def HandleVersion(self, args: Namespace) -> None:
-		"""Handle program calls for command ``version``."""
+		"""
+		Handle program calls for command ``version``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)
 		self._PrintHeadline()
-		self._PrintVersion()
+		self._PrintVersion("pyVersioning")
 
 	@CommandHandler("variables", help="Print all available variables.")
 	@ProjectAttributeGroup("dummy")
 	@CompilerAttributeGroup("flummy")
 	def HandleVariables(self, args: Namespace) -> None:
-		"""Handle program calls for command ``variables``."""
+		"""
+		Handle program calls for command ``variables``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug, quiet=True)
 		self._PrintHeadline()
 		self.Initialize(Path(args.ConfigFile) if args.ConfigFile is not None else None)
@@ -241,7 +245,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@StringArgument(dest="Field", metaName="<Field name>", help="Field to return.")
 	@PathArgument(dest="Filename", metaName="<Output file>", optional=True, help="Output filename.")
 	def HandleField(self, args: Namespace) -> None:
-		"""Handle program calls for command ``field``."""
+		"""
+		Handle program calls for command ``field``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug)  #, quiet=args.Filename is None)
 		self._PrintHeadline()
 		self.Initialize(None if args.ConfigFile is None else Path(args.ConfigFile))
@@ -261,7 +269,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@PathArgument(dest="Template", metaName="<Template file>", help="Template input filename.")
 	@PathArgument(dest="Filename", metaName="<Output file>",   optional=True, help="Output filename.")
 	def HandleFillOut(self, args: Namespace) -> None:
-		"""Handle program calls for command ``fillout``."""
+		"""
+		Handle program calls for command ``fillout``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug, quiet=args.Filename is None)
 		self._PrintHeadline()
 		self.Initialize(None if args.ConfigFile is None else Path(args.ConfigFile))
@@ -287,7 +299,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@CompilerAttributeGroup("flummy")
 	@PathArgument(dest="Filename", metaName="<Output file>", optional=True, help="Output filename.")
 	def HandleJSON(self, args: Namespace) -> None:
-		"""Handle program calls for command ``json``."""
+		"""
+		Handle program calls for command ``json``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug, quiet=args.Filename is None)
 		self.Initialize(Path(args.ConfigFile) if args.ConfigFile is not None else None)
 
@@ -319,7 +335,11 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	@CompilerAttributeGroup("flummy")
 	@PathArgument(dest="Filename", metaName="<Output file>", optional=True, help="Output filename.")
 	def HandleYAML(self, args: Namespace) -> None:
-		"""Handle program calls for command ``yaml``."""
+		"""
+		Handle program calls for command ``yaml``.
+
+		:param args: Parsed command line arguments.
+		"""
 		self.Configure(verbose=args.Verbose, debug=args.Debug, quiet=args.Filename is None)
 		self.Initialize(Path(args.ConfigFile) if args.ConfigFile is not None else None)
 
@@ -420,10 +440,13 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 	def UpdateCompiler(self, args: Namespace) -> None:
 		if args.CompilerName is not None:
 			self._versioning.Variables["build"]._compiler._name = args.CompilerName
+
 		if args.CompilerVersion is not None:
 			self._versioning.Variables["build"]._compiler._version = args.CompilerVersion
+
 		if args.CompilerConfig is not None:
 			self._versioning.Variables["build"]._compiler._configuration = args.CompilerConfig
+
 		if args.CompilerOptions is not None:
 			self._versioning.Variables["build"]._compiler._options = args.CompilerOptions
 
@@ -453,13 +476,31 @@ class Application(TerminalApplication, ArgParseHelperMixin):
 def main() -> NoReturn:
 	"""Entrypoint for program execution."""
 	application = Application()
-	application.CheckPythonVersion((3, 8, 0))
 	try:
 		application.Run()
-	# except ServiceException as ex:
+	# except ServiceError as ex:
 	# 	application.PrintException(ex)
 	except Exception as ex:
 		application.PrintException(ex)
+
+
+def __parser() -> ArgumentParser:
+	"""
+	Return the *argparse* main parser with disabled colors for automatic documentation extraction.
+
+	:returns: CLI interface's main parser.
+
+	.. seealso::
+
+	   Sphinx extension `sphinxcontrib.autoprogram <https://github.com/sphinx-contrib/autoprogram>`__.
+	"""
+	application = Application()
+	if CurrentPlatform.PythonVersion >= "3.14":
+		application.MainParser.color = False
+		for sub in application.SubParsers.values():
+			sub.color = False
+
+	return application.MainParser
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@
 #                                                                                                                      #
 # License:                                                                                                             #
 # ==================================================================================================================== #
-# Copyright 2020-2026 Patrick Lehmann - Bötzingen, Germany                                                             #
+# Copyright 2020-2026 Patrick Lehmann - Boetzingen, Germany                                                            #
 #                                                                                                                      #
 # Licensed under the Apache License, Version 2.0 (the "License");                                                      #
 # you may not use this file except in compliance with the License.                                                     #
@@ -29,41 +29,41 @@
 # ==================================================================================================================== #
 #
 """Module for CI service base classes."""
-from dataclasses  import make_dataclass
-from datetime     import datetime
-from os           import environ
-from typing       import Dict, Optional as Nullable, Tuple
+from dataclasses           import make_dataclass
+from datetime              import datetime
+from os                    import environ
+from typing                import Optional as Nullable
 
 from pyTooling.Decorators  import export
 from pyTooling.MetaClasses import abstractmethod
 
-from pyVersioning          import VersioningException, GitHelperMixin, SelfDescriptive
-from pyVersioning          import GitShowCommand, BaseService, Platform
+from pyVersioning          import VersioningException, GitHelperMixin, SelfDescriptive, GitShowCommand, BaseService, \
+                                  Platform
 
 
 @export
-class ServiceException(VersioningException):
-	"""
-	.. todo::
-		 ServiceException needs documentation
-
-	"""
+class ServiceError(VersioningException):
+	"""Exception raised when a CI service's environment variable is missing or can't be parsed."""
 
 
 @export
 class CIService(BaseService, GitHelperMixin):
 	"""Base-class to collect Git and other platform and environment information from CI service environment variables."""
 
-	ENV_INCLUDE_FILTER: Tuple[str, ...] = ()
-	ENV_EXCLUDE_FILTER: Tuple[str, ...] = ()
-	ENV_INCLUDES: Tuple[str, ...] =       ()
-	ENV_EXCLUDES: Tuple[str, ...] =       ()
+	ENV_INCLUDE_FILTER: tuple[str, ...] = ()  #: Prefixes of environment variable names collected by :meth:`GetEnvironment`.
+	ENV_EXCLUDE_FILTER: tuple[str, ...] = ()  #: Suffixes of environment variable names skipped by :meth:`GetEnvironment`.
+	ENV_INCLUDES: tuple[str, ...] =       ()  #: Names of environment variables collected in addition.
+	ENV_EXCLUDES: tuple[str, ...] =       ()  #: Names of environment variables removed from the collection.
 
-	def GetEnvironment(self) -> Dict[str, str]:
+	def GetEnvironment(self) -> dict[str, str]:
 		"""
-		.. todo::
-		   getEnvironment needs documentation
+		Return the CI service's environment variables.
 
+		Selected are the variables whose names start with a prefix of :data:`ENV_INCLUDE_FILTER` and don't end with a
+		suffix of :data:`ENV_EXCLUDE_FILTER`, plus the variables named in :data:`ENV_INCLUDES`, minus those named in
+		:data:`ENV_EXCLUDES`.
+
+		:returns: Variable names and their values.
 		"""
 
 		filteredEnv = {key: value for (key, value) in environ.items() if key.startswith(self.ENV_INCLUDE_FILTER) and not key.endswith(self.ENV_EXCLUDE_FILTER)}  # pylint: disable=line-too-long
@@ -106,7 +106,7 @@ class CIService(BaseService, GitHelperMixin):
 		"""
 		Returns the Git hash (SHA1 - 160-bit) as a string.
 
-		:return:                  Git hash as a hex formated string (40 characters).
+		:returns: Git hash as a hex formated string (40 characters).
 		"""
 
 	# @abstractmethod
@@ -114,7 +114,7 @@ class CIService(BaseService, GitHelperMixin):
 		"""
 		Returns the commit date as a :class:`~datetime.datetime`.
 
-		:return:                  Git commit date as :class:`~datetime.datetime`.
+		:returns: Git commit date as :class:`~datetime.datetime`.
 		"""
 		datetimeString = self.ExecuteGitShow(GitShowCommand.CommitDateTime, self.GetGitHash())
 		return datetime.fromtimestamp(int(datetimeString))
@@ -122,17 +122,17 @@ class CIService(BaseService, GitHelperMixin):
 	@abstractmethod
 	def GetGitBranch(self) -> Nullable[str]:  # type: ignore[empty-body]
 		"""
-		Returns Git branch name or ``None`` is not checked out on a branch.
+		Returns Git branch name or ``None``, if not checked out on a branch.
 
-		:return:                  Git branch name or ``None``.
+		:returns: Git branch name or ``None``.
 		"""
 
 	@abstractmethod
 	def GetGitTag(self) -> Nullable[str]:  # type: ignore[empty-body]
 		"""
-		Returns Git tag name or ``None`` is not checked out on a branch.
+		Returns Git tag name or ``None``, if not checked out on a branch.
 
-		:return:                  Git tag name or ``None``.
+		:returns: Git tag name or ``None``.
 		"""
 
 	@abstractmethod
@@ -140,7 +140,7 @@ class CIService(BaseService, GitHelperMixin):
 		"""
 		Returns the Git repository URL.
 
-		:return:                  Git repository URL.
+		:returns: Git repository URL.
 		"""
 
 

@@ -11,7 +11,7 @@
 #                                                                                                                      #
 # License:                                                                                                             #
 # ==================================================================================================================== #
-# Copyright 2020-2026 Patrick Lehmann - Bötzingen, Germany                                                             #
+# Copyright 2020-2026 Patrick Lehmann - Boetzingen, Germany                                                            #
 #                                                                                                                      #
 # Licensed under the Apache License, Version 2.0 (the "License");                                                      #
 # you may not use this file except in compliance with the License.                                                     #
@@ -30,11 +30,11 @@
 #
 """Unit tests for GitLab CI."""
 from os     import environ as os_environ
-from typing import Any, Dict
+from typing import Any
 
 from pytest import mark
 
-from .      import TestCase
+from .      import CIServiceTestcase
 
 
 if __name__ == "__main__":
@@ -43,10 +43,10 @@ if __name__ == "__main__":
 	exit(1)
 
 
-class GitHubEnvironment(TestCase):
+class GitHubEnvironment(CIServiceTestcase):
 	@staticmethod
-	def _getServiceEnvironment(**kwargs: Any) -> Dict[str, str]:
-		env: Dict[str, str] = {k: v for k, v in os_environ.items()}
+	def _getServiceEnvironment(**kwargs: Any) -> dict[str, str]:
+		env: dict[str, str] = dict(os_environ)
 
 		if len(kwargs) == 0:
 			env["CI"] =                "YES"

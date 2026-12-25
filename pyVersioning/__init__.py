@@ -500,7 +500,7 @@ class Compiler(SelfDescriptive):
 	def __init__(
 		self,
 		name: str,
-		version: Union[str, SemanticVersion] = "",
+		version: Union[str, SemanticVersion, None] = None,
 		configuration: str = "",
 		options: str = ""
 	) -> None:
@@ -510,7 +510,7 @@ class Compiler(SelfDescriptive):
 		The version string is converted to a :class:`~pyTooling.Versioning.SemanticVersion`.
 
 		:param name:          Name of the compiler.
-		:param version:       Optional, version of the compiler. Default: empty string.
+		:param version:       Optional, version of the compiler. Default: ``v0.0.0``.
 		:param configuration: Optional, compiler configuration. Default: empty string.
 		:param options:       Optional, compiler options (compiler flags). Default: empty string.
 		"""

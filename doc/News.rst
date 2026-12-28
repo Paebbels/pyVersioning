@@ -19,7 +19,7 @@ Version 0.19.0 (2026)
 
    .. rubric:: Changes
 
-   * pyTooling 10.7 is required (``~= 10.7``); Python 3.11 to 3.15 are supported.
+   * pyTooling 10.10 is required (``~= 10.10``); Python 3.11 to 3.15 are supported.
 
    .. rubric:: Documentation
 

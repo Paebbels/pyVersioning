@@ -23,8 +23,9 @@ Version 0.19.0 (2026)
 
    .. rubric:: Documentation
 
-   * The documentation is built with pyTooling.Sphinx 1.2 instead of sphinx-reports: dependency tables, badges, and
-     report pages per testsuite, source file and module. The prolog defines nothing the extension provides.
+   * The documentation is built with pyTooling.Sphinx 1.4 instead of sphinx-reports: its common style, dependency
+     tables, badges, and report pages per testsuite, source file and module. The prolog defines nothing the extension
+     provides.
    * Doc-strings: ``:returns:`` fields, parameters of constructors and CLI handlers, read-only properties and class
      fields documented; Sphinx 9.2 (the ``doc`` extra needs Python 3.13+).
    * The dependency tables read the license overrides shared by every repository
